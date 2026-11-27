@@ -1,0 +1,107 @@
+{
+    "context_version": 5,
+    "goal": "Prepare a validated recommendation",
+    "status": "completed",
+    "tasks": [
+        {
+            "id": "T1",
+            "agent": "worker_a",
+            "task": "Collect finding A",
+            "status": "completed"
+        },
+        {
+            "id": "T2",
+            "agent": "worker_b",
+            "task": "Collect finding B",
+            "status": "completed"
+        }
+    ],
+    "findings": [
+        {
+            "agent": "worker_a",
+            "task_id": "T1",
+            "claim": "Option A meets the requirement",
+            "evidence": "Requirement checklist",
+            "confidence": 0.8
+        },
+        {
+            "agent": "worker_b",
+            "task_id": "T2",
+            "claim": "Option B meets the requirement",
+            "evidence": "Test observation",
+            "confidence": 0.9,
+            "observed_previous_findings": [
+                "worker_a"
+            ]
+        }
+    ],
+    "decisions": [
+        {
+            "type": "conflict",
+            "description": "Worker findings disagree",
+            "rule": "Prefer the finding with higher confidence",
+            "selected_agent": "worker_b",
+            "selected_claim": "Option B meets the requirement",
+            "selected_evidence": "Test observation",
+            "rationale": "The selected finding has the highest recorded confidence score."
+        }
+    ],
+    "handoff": [
+        {
+            "from": "worker_a",
+            "to": "reviewer",
+            "task_id": "T1",
+            "status": "ready",
+            "finding": {
+                "agent": "worker_a",
+                "task_id": "T1",
+                "claim": "Option A meets the requirement",
+                "evidence": "Requirement checklist",
+                "confidence": 0.8
+            }
+        },
+        {
+            "from": "worker_b",
+            "to": "reviewer",
+            "task_id": "T2",
+            "status": "ready",
+            "finding": {
+                "agent": "worker_b",
+                "task_id": "T2",
+                "claim": "Option B meets the requirement",
+                "evidence": "Test observation",
+                "confidence": 0.9,
+                "observed_previous_findings": [
+                    "worker_a"
+                ]
+            }
+        }
+    ],
+    "audit_log": [
+        {
+            "agent": "coordinator",
+            "action": "Delegated tasks T1 and T2 to Worker A and Worker B",
+            "version": 2,
+            "timestamp": "2026-11-27T10:52:27.977890+00:00"
+        },
+        {
+            "agent": "worker_a",
+            "action": "Added Finding A and handed off the result to reviewer",
+            "version": 3,
+            "timestamp": "2026-11-27T10:52:27.978204+00:00"
+        },
+        {
+            "agent": "worker_b",
+            "action": "Read previous shared findings, added Finding B, and handed off the result",
+            "version": 4,
+            "timestamp": "2026-11-27T10:52:27.978220+00:00"
+        },
+        {
+            "agent": "reviewer",
+            "action": "Reviewed findings and recorded the decision",
+            "version": 5,
+            "timestamp": "2026-11-27T10:52:27.978613+00:00"
+        }
+    ],
+    "metadata": {}
+}
